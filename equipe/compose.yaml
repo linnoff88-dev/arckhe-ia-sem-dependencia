@@ -1,0 +1,17 @@
+# Não testado por nós. Baseado no comando oficial de instalação (24/12/2026).
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:8080"   # só este computador
+    environment:
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?defina WEBUI_SECRET_KEY antes de subir}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # alcança o Ollama deste computador
+    volumes:
+      - open-webui:/app/backend/data
+
+volumes:
+  open-webui:

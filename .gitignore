@@ -1,0 +1,5 @@
+longrun/
+handoffs/
+CLAUDE.md
+__pycache__/
+.env
