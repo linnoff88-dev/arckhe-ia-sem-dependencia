@@ -1,8 +1,16 @@
 # IA Sem Dependência
 
+[![IA Sem Dependência: o seu trabalho com IA, sem depender de uma empresa só](guia/assets/banner.jpg)](https://inematds.github.io/ia-sem-dependencia/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
 ## O que é
 
 Se a empresa da sua IA fechar a sua conta ou mudar as regras amanhã, o que continua funcionando? O IA Sem Dependência é um kit gratuito para montar o seu trabalho com IA em quatro níveis: os **arquivos**, o **programa** onde você pede, o **modelo** que responde e os **robôs** que trabalham sozinhos. Ele mostra o que falta em cada nível, prepara a pasta para mais de uma IA, compara programas na mesma tarefa e cria um robô seu, que tenta outra IA quando a primeira falha. Precisa de Python 3.9 ou mais novo e de pelo menos um programa de IA instalado.
+
+## 📖 Guia de uso
+
+Guia completo: **https://inematds.github.io/ia-sem-dependencia/guia/** · Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)** · Para preencher: **[FICHA.md](FICHA.md)**
 
 ## Peça para a sua IA fazer com você
 
