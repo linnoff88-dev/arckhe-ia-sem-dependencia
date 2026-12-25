@@ -40,7 +40,7 @@ meu-robo/
 
 ### Step 1 · Download and test — 🧠 you
 ```bash
-git clone https://github.com/inematds/ia-sem-dependencia && cd ia-sem-dependencia
+git clone https://github.com/linnoff88-dev/arckhe-ia-sem-dependencia && cd ia-sem-dependencia
 python3 -m unittest discover -s testes -p 'teste_*.py'
 ```
 Check: the last line says `OK`.

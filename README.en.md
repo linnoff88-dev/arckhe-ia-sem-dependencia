@@ -1,6 +1,6 @@
 # AI Without Dependence
 
-[![AI Without Dependence: your AI work, without depending on a single company](guia/assets/banner-en.jpg)](https://inematds.github.io/ia-sem-dependencia/guia/en/)
+[![AI Without Dependence: your AI work, without depending on a single company](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ia-sem-dependencia/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ If the company behind your AI closes your account or changes the rules tomorrow,
 
 ## 📖 User guide
 
-Full guide: **https://inematds.github.io/ia-sem-dependencia/guia/en/** · Build from scratch: **[PLAYBOOK.en.md](PLAYBOOK.en.md)** · To fill in: **[FICHA.en.md](FICHA.en.md)**
+Full guide: **https://linnoff88-dev.github.io/arckhe-ia-sem-dependencia/guia/en/** · Build from scratch: **[PLAYBOOK.en.md](PLAYBOOK.en.md)** · To fill in: **[FICHA.en.md](FICHA.en.md)**
 
 ## Ask your AI to do it with you
 
 ```
-Read the repository https://github.com/inematds/ia-sem-dependencia (README and niveis.py).
+Read the repository https://github.com/linnoff88-dev/arckhe-ia-sem-dependencia (README and niveis.py).
 Explain the 4 levels to me in plain language. Don't change anything yet.
 After I say yes:
 1. Download the kit and run the tests.
@@ -77,7 +77,7 @@ The guide and the kit are free. What may cost money is the AI you choose.
 A single file, using only the Python 3.9+ standard library. The program's commands, messages, and generated files are in Portuguese.
 
 ```bash
-git clone https://github.com/inematds/ia-sem-dependencia
+git clone https://github.com/linnoff88-dev/arckhe-ia-sem-dependencia
 cd ia-sem-dependencia
 python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 niveis.py diagnostico exemplo/oficina
@@ -98,7 +98,7 @@ For your own project, replace `exemplo/oficina` with its folder.
 
 Supported programs: `claude` (Claude Code), `codex`, `agy` (Antigravity CLI), and `opencode`.
 
-**Cautions.** The copy keeps the files separate, but it is not a jail cell: the AI runs as your user. For real isolation, use [caixa-do-agente](https://github.com/inematds/caixa-do-agente). The robot asks each program for read-only access, and it's up to the program to honor that. Whatever it reads goes to the company that answers: don't point it at a folder with client data without checking the contract.
+**Cautions.** The copy keeps the files separate, but it is not a jail cell: the AI runs as your user. For real isolation, use [caixa-do-agente](https://github.com/linnoff88-dev/caixa-do-agente). The robot asks each program for read-only access, and it's up to the program to honor that. Whatever it reads goes to the company that answers: don't point it at a folder with client data without checking the contract.
 
 ## The process, from start to finish
 
@@ -118,12 +118,12 @@ On December 24, 2026, on Linux: 17 of 17 automated tests passed. They use **fake
 
 - It does not prevent, undo, or work around an account ban. If it happened, log in to the account and appeal; [don't create another one](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals).
 - It does not connect a Claude subscription to third-party apps: the [terms](https://code.claude.com/docs/en/legal-and-compliance) don't allow it.
-- It does not copy your conversations. For that, there's [plano-b-da-ia](https://github.com/inematds/plano-b-da-ia).
+- It does not copy your conversations. For that, there's [plano-b-da-ia](https://github.com/linnoff88-dev/plano-b-da-ia).
 
 ## Goes well with
 
-- [plano-b-da-ia](https://github.com/inematds/plano-b-da-ia): saving conversations and skills (level 1).
-- [opencode-distri](https://github.com/inematds/opencode-distri): installing OpenCode the same way on every machine (levels 2 and 3).
-- [seu-time-no-openbot](https://github.com/inematds/seu-time-no-openbot): a team of agents on your computer (level 4).
+- [plano-b-da-ia](https://github.com/linnoff88-dev/plano-b-da-ia): saving conversations and skills (level 1).
+- [opencode-distri](https://github.com/linnoff88-dev/opencode-distri): installing OpenCode the same way on every machine (levels 2 and 3).
+- [seu-time-no-openbot](https://github.com/linnoff88-dev/seu-time-no-openbot): a team of agents on your computer (level 4).
 
-A free educational project by [INEMA.CLUB](https://inema.club). MIT License in the `LICENSE` file.
+A free educational project by [ARCKHÉ AI](https://arckhe). MIT License in the `LICENSE` file.

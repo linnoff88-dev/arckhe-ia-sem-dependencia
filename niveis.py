@@ -483,7 +483,7 @@ def cmd_robo_agenda(a):
 PASSOS = {
     "1. Arquivos": ["Trabalhe em pasta do seu computador, não no modo nuvem.",
                     "Escreva nas perguntas abaixo o que hoje só existe na sua conta e peça a exportação.",
-                    "Guarde as conversas com o kit Plano B da IA: https://github.com/inematds/plano-b-da-ia"],
+                    "Guarde as conversas com o kit Plano B da IA: https://github.com/linnoff88-dev/plano-b-da-ia"],
     "2. Programa": ["Rode: python3 niveis.py pasta {p} --simular (depois sem --simular).",
                     "Instale um segundo programa de IA e abra a MESMA pasta nele.",
                     "Prove a troca com: python3 niveis.py prova {p} --tarefa TAREFA.md --teste \"seu comando\" --motores claude,agy"],

@@ -1,6 +1,6 @@
 # IA Sin Dependencia
 
-[![IA Sin Dependencia: tu trabajo con IA, sin depender de una sola empresa](guia/assets/banner-es.jpg)](https://inematds.github.io/ia-sem-dependencia/guia/es/)
+[![IA Sin Dependencia: tu trabajo con IA, sin depender de una sola empresa](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ia-sem-dependencia/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ Si la empresa de tu IA cierra tu cuenta o cambia las reglas mañana, ¿qué sigu
 
 ## 📖 Guía de uso
 
-Guía completa: **https://inematds.github.io/ia-sem-dependencia/guia/es/** · Construir desde cero: **[PLAYBOOK.es.md](PLAYBOOK.es.md)** · Para completar: **[FICHA.es.md](FICHA.es.md)**
+Guía completa: **https://linnoff88-dev.github.io/arckhe-ia-sem-dependencia/guia/es/** · Construir desde cero: **[PLAYBOOK.es.md](PLAYBOOK.es.md)** · Para completar: **[FICHA.es.md](FICHA.es.md)**
 
 ## Pídele a tu IA que lo haga contigo
 
 ```
-Lee el repositorio https://github.com/inematds/ia-sem-dependencia (README y niveis.py).
+Lee el repositorio https://github.com/linnoff88-dev/arckhe-ia-sem-dependencia (README y niveis.py).
 Explícame los 4 niveles en lenguaje sencillo. No cambies nada todavía.
 Después de mi sí:
 1. Descarga el kit y ejecuta las pruebas.
@@ -77,7 +77,7 @@ La guía y el kit son gratuitos. Lo que puede costar es la IA que elijas.
 Un solo archivo, con la biblioteca estándar de Python 3.9+. Los comandos, los mensajes y los archivos que genera el programa están en portugués.
 
 ```bash
-git clone https://github.com/inematds/ia-sem-dependencia
+git clone https://github.com/linnoff88-dev/arckhe-ia-sem-dependencia
 cd ia-sem-dependencia
 python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 niveis.py diagnostico exemplo/oficina
@@ -98,7 +98,7 @@ Para tu proyecto, cambia `exemplo/oficina` por la carpeta de tu proyecto.
 
 Programas aceptados: `claude` (Claude Code), `codex`, `agy` (Antigravity CLI) y `opencode`.
 
-**Precauciones.** La copia separa los archivos, pero no es una jaula: la IA se ejecuta con tu usuario. Para aislar de verdad, usa [caixa-do-agente](https://github.com/inematds/caixa-do-agente). El robot pide solo lectura a cada programa, y quien lo cumple es el programa. Lo que lee va a la empresa que responde: no lo apuntes a una carpeta con datos de clientes sin revisar el contrato.
+**Precauciones.** La copia separa los archivos, pero no es una jaula: la IA se ejecuta con tu usuario. Para aislar de verdad, usa [caixa-do-agente](https://github.com/linnoff88-dev/caixa-do-agente). El robot pide solo lectura a cada programa, y quien lo cumple es el programa. Lo que lee va a la empresa que responde: no lo apuntes a una carpeta con datos de clientes sin revisar el contrato.
 
 ## El proceso, de principio a fin
 
@@ -118,12 +118,12 @@ El 24/12/2026, en Linux: 17 de 17 pruebas automáticas pasaron. Usan **programas
 
 - No evita, no deshace y no elude el bloqueo de una cuenta. Si ocurrió, entra a la cuenta y apela; [no crees otra](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals).
 - No conecta la suscripción de Claude a aplicaciones de terceros: los [términos](https://code.claude.com/docs/en/legal-and-compliance) no lo permiten.
-- No copia tus conversaciones. Para eso existe [plano-b-da-ia](https://github.com/inematds/plano-b-da-ia).
+- No copia tus conversaciones. Para eso existe [plano-b-da-ia](https://github.com/linnoff88-dev/plano-b-da-ia).
 
 ## Combina con
 
-- [plano-b-da-ia](https://github.com/inematds/plano-b-da-ia): guardar conversaciones y skills (nivel 1).
-- [opencode-distri](https://github.com/inematds/opencode-distri): instalar OpenCode igual en todas las máquinas (niveles 2 y 3).
-- [seu-time-no-openbot](https://github.com/inematds/seu-time-no-openbot): un equipo de agentes en tu computadora (nivel 4).
+- [plano-b-da-ia](https://github.com/linnoff88-dev/plano-b-da-ia): guardar conversaciones y skills (nivel 1).
+- [opencode-distri](https://github.com/linnoff88-dev/opencode-distri): instalar OpenCode igual en todas las máquinas (niveles 2 y 3).
+- [seu-time-no-openbot](https://github.com/linnoff88-dev/seu-time-no-openbot): un equipo de agentes en tu computadora (nivel 4).
 
-Proyecto educativo y gratuito de [INEMA.CLUB](https://inema.club). Licencia MIT en el archivo `LICENSE`.
+Proyecto educativo y gratuito de [ARCKHÉ AI](https://arckhe). Licencia MIT en el archivo `LICENSE`.

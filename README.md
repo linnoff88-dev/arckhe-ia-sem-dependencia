@@ -1,6 +1,6 @@
 # IA Sem Dependência
 
-[![IA Sem Dependência: o seu trabalho com IA, sem depender de uma empresa só](guia/assets/banner.jpg)](https://inematds.github.io/ia-sem-dependencia/guia/)
+[![IA Sem Dependência: o seu trabalho com IA, sem depender de uma empresa só](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ia-sem-dependencia/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,12 +10,12 @@ Se a empresa da sua IA fechar a sua conta ou mudar as regras amanhã, o que cont
 
 ## 📖 Guia de uso
 
-Guia completo: **https://inematds.github.io/ia-sem-dependencia/guia/** · Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)** · Para preencher: **[FICHA.md](FICHA.md)**
+Guia completo: **https://linnoff88-dev.github.io/arckhe-ia-sem-dependencia/guia/** · Construir do zero: **[PLAYBOOK.md](PLAYBOOK.md)** · Para preencher: **[FICHA.md](FICHA.md)**
 
 ## Peça para a sua IA fazer com você
 
 ```
-Leia o repositório https://github.com/inematds/ia-sem-dependencia (README e niveis.py).
+Leia o repositório https://github.com/linnoff88-dev/arckhe-ia-sem-dependencia (README e niveis.py).
 Me explique os 4 níveis em linguagem simples. Não mude nada ainda.
 Depois do meu sim:
 1. Baixe o kit e rode os testes.
@@ -76,7 +76,7 @@ O guia e o kit são gratuitos. O que pode custar é a IA que você escolher.
 Um arquivo só, com a biblioteca padrão do Python 3.9+.
 
 ```bash
-git clone https://github.com/inematds/ia-sem-dependencia
+git clone https://github.com/linnoff88-dev/arckhe-ia-sem-dependencia
 cd ia-sem-dependencia
 python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 niveis.py diagnostico exemplo/oficina
@@ -97,7 +97,7 @@ Para o seu projeto, troque `exemplo/oficina` pela pasta dele.
 
 Programas aceitos: `claude` (Claude Code), `codex`, `agy` (Antigravity CLI) e `opencode`.
 
-**Cuidados.** A cópia separa os arquivos, mas não é uma cela: a IA roda com o seu usuário. Para isolar de verdade, use o [caixa-do-agente](https://github.com/inematds/caixa-do-agente). O robô pede só leitura a cada programa, e quem cumpre é o programa. O que ele lê vai para a empresa que responde: não aponte para pasta com dado de cliente sem conferir o contrato.
+**Cuidados.** A cópia separa os arquivos, mas não é uma cela: a IA roda com o seu usuário. Para isolar de verdade, use o [caixa-do-agente](https://github.com/linnoff88-dev/arckhe-caixa-do-agente). O robô pede só leitura a cada programa, e quem cumpre é o programa. O que ele lê vai para a empresa que responde: não aponte para pasta com dado de cliente sem conferir o contrato.
 
 ## O processo, do início ao fim
 
@@ -117,12 +117,12 @@ Em 24/12/2026, em Linux: 17 de 17 testes automáticos passaram. Eles usam **prog
 
 - Não evita, não desfaz e não contorna bloqueio de conta. Se aconteceu, entre na conta e recorra; [não crie outra](https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals).
 - Não liga a assinatura do Claude em aplicativo de terceiros: os [termos](https://code.claude.com/docs/en/legal-and-compliance) não permitem.
-- Não copia as suas conversas. Para isso existe o [plano-b-da-ia](https://github.com/inematds/plano-b-da-ia).
+- Não copia as suas conversas. Para isso existe o [plano-b-da-ia](https://github.com/linnoff88-dev/arckhe-plano-b-da-ia).
 
 ## Combina com
 
-- [plano-b-da-ia](https://github.com/inematds/plano-b-da-ia): guardar conversas e skills (nível 1).
-- [opencode-distri](https://github.com/inematds/opencode-distri): instalar o OpenCode igual em todas as máquinas (níveis 2 e 3).
-- [seu-time-no-openbot](https://github.com/inematds/seu-time-no-openbot): um time de agentes no seu computador (nível 4).
+- [plano-b-da-ia](https://github.com/linnoff88-dev/arckhe-plano-b-da-ia): guardar conversas e skills (nível 1).
+- [opencode-distri](https://github.com/linnoff88-dev/arckhe-opencode-distri): instalar o OpenCode igual em todas as máquinas (níveis 2 e 3).
+- [seu-time-no-openbot](https://github.com/linnoff88-dev/arckhe-seu-time-no-openbot): um time de agentes no seu computador (nível 4).
 
-Projeto educacional e gratuito do [INEMA.CLUB](https://inema.club). Licença MIT no arquivo `LICENSE`.
+Projeto educacional e gratuito do [ARCKHÉ AI](https://github.com/linnoff88-dev/arckhe-ia-sem-dependencia). Licença MIT no arquivo `LICENSE`.
