@@ -9,7 +9,7 @@ flowchart LR
   A[Diagnosis] --> B[1. Files on your computer]
   B --> C[2. Same folder in two programs]
   C --> D[3. Second model]
-  D --> E[4. Robot with a fallback]
+  D --> E[4. Robot with backup]
   E --> F[Schedule]
 ```
 
@@ -50,24 +50,24 @@ Check: the last line says `OK`.
 python3 niveis.py diagnostico ~/projetos/meu-projeto
 python3 niveis.py plano ~/projetos/meu-projeto
 ```
-Check: the 4 levels show up, and the file `MEU-PLANO.md` exists. The file is created in the folder you're in, the kit's folder. Fill in `FICHA.en.md` as well.
+Check: the 4 levels show up (in Portuguese: Arquivos, Programa, Modelo, Robôs), and the file `MEU-PLANO.md` exists. The file is created in the folder you're in, the kit's folder. Fill in `FICHA.en.md` as well.
 
-### Step 3 · Folder ready — ⚙️ program, with your go-ahead
+### Step 3 · Ready folder — ⚙️ program, with your go-ahead
 ```bash
 python3 niveis.py pasta ~/projetos/meu-projeto --simular
 python3 niveis.py pasta ~/projetos/meu-projeto
 ```
-Check: run it again; it says the folder is already set up. If it warns that `CLAUDE.md` and `AGENTS.md` are different, merge the two by hand.
+Check: run it again; it says `A pasta já está pronta para mais de um programa de IA.` (the folder is ready for more than one AI program). If it warns that `CLAUDE.md` and `AGENTS.md` are different, merge the two by hand.
 
 ### Step 4 · Switch test — 🤖 AI
-Practice with the fictional workshop, whose test starts out failing:
+Practice with the fictional bike shop, whose test starts out failing:
 ```bash
 cp -r exemplo/oficina ~/oficina
 python3 niveis.py pasta ~/oficina
 python3 niveis.py prova ~/oficina --tarefa exemplo/tarefa.md \
   --teste "python3 testar.py" --proteger testar.py --motores claude,agy
 ```
-Replace `claude,agy` with the programs the diagnosis found on your computer. Check: the "antes" (before) column says `falha` (fails); under "depois" (after), `PASSOU` (passed) means that program completed the task. The original doesn't change.
+Replace `claude,agy` with the programs the diagnosis found on your computer, by their short names: `claude`, `codex`, `agy` or `opencode`. Check: the "antes" (before) column says `falha` (fails); under "depois" (after), `PASSOU` (passed) means that program completed the task. The original doesn't change.
 
 ### Step 5 · Second model — 🧠 you choose
 ```bash

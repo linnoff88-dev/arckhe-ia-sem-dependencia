@@ -24,6 +24,7 @@ After I say yes:
 4. Help me fill in FICHA.en.md: what lives only in the cloud and who runs each model I use.
 5. Help me create a robot for one of my tasks. Run it once and show me the answer.
 Don't install any program, don't download any model, don't use a paid key, and don't schedule anything unless I ask.
+The kit's messages and files are in Portuguese: translate them for me, and write the robot's TAREFA.md in English.
 ```
 
 ## The 4 levels
@@ -56,8 +57,8 @@ This kit exists so that your AI work doesn't depend on a single company. To that
 
 - **[The 4-level worksheet](FICHA.en.md)**: the questions no program can answer for you.
 - **[Playbook](PLAYBOOK.en.md)**: the step-by-step, from an empty folder to a scheduled robot.
-- **[For teams](equipe/README.md)**: a single screen for the whole team with Open WebUI (not tested by us).
-- **[Example](exemplo/)**: a fictional bicycle repair shop for practicing the switch.
+- **[For teams](equipe/README.md)** (in Portuguese): a single screen for the whole team with Open WebUI (not tested by us).
+- **[Example](exemplo/)**: a fictional bike shop for practicing the switch.
 - **[17 tests](testes/)**: they check whether the program works on your computer.
 
 ## How much it costs
@@ -73,7 +74,7 @@ The guide and the kit are free. What may cost money is the AI you choose.
 
 ## Technical installation
 
-A single file, using only the Python 3.9+ standard library.
+A single file, using only the Python 3.9+ standard library. The program's commands, messages, and generated files are in Portuguese.
 
 ```bash
 git clone https://github.com/inematds/ia-sem-dependencia
@@ -88,7 +89,7 @@ For your own project, replace `exemplo/oficina` with its folder.
 |---|---|
 | `diagnostico <folder>` | no |
 | `pasta <project> --simular` and then without `--simular` | creates `AGENTS.md`, `CLAUDE.md`, `ESTADO.md` and copies the skills; the old `CLAUDE.md` is kept as `CLAUDE.md.antes` |
-| `prova <project> --tarefa T.md --teste "cmd" --motores claude,agy --proteger testar.py` | the AI works on copies, with no secrets and no shortcuts |
+| `prova <project> --tarefa T.md --teste "cmd" --motores claude,agy --proteger testar.py` | the AI works on copies, without secret files or symlinks |
 | `modelo <project> --perfil local --modelo NOME` | creates `opencode.json`; does not overwrite |
 | `robo criar <folder> --le <project>` | creates the robot's folder |
 | `robo rodar <folder>` | writes to `saidas/` and to `execucoes.jsonl` |

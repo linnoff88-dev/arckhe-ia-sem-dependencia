@@ -10,7 +10,7 @@ flowchart LR
   B --> C[2. Misma carpeta en dos programas]
   C --> D[3. Segundo modelo]
   D --> E[4. Robot con respaldo]
-  E --> F[Programación]
+  E --> F[Agenda]
 ```
 
 ## 2. Antes de empezar
@@ -50,14 +50,14 @@ Verificación: la última línea dice `OK`.
 python3 niveis.py diagnostico ~/projetos/meu-projeto
 python3 niveis.py plano ~/projetos/meu-projeto
 ```
-Verificación: aparecen los 4 niveles, y el archivo `MEU-PLANO.md` existe. El archivo se crea en la carpeta en la que estás, la del kit. Completa también la `FICHA.es.md`.
+Verificación: aparecen los 4 niveles (en portugués: Arquivos, Programa, Modelo, Robôs), y el archivo `MEU-PLANO.md` existe. El archivo se crea en la carpeta en la que estás, la del kit. Completa también la `FICHA.es.md`.
 
 ### Paso 3 · Carpeta lista — ⚙️ programa, con tu sí
 ```bash
 python3 niveis.py pasta ~/projetos/meu-projeto --simular
 python3 niveis.py pasta ~/projetos/meu-projeto
 ```
-Verificación: ejecútalo de nuevo; dice que la carpeta ya está lista. Si avisa que `CLAUDE.md` y `AGENTS.md` son diferentes, une los dos a mano.
+Verificación: ejecútalo de nuevo; dice `A pasta já está pronta para mais de um programa de IA.` (la carpeta ya está lista para más de un programa de IA). Si avisa que `CLAUDE.md` y `AGENTS.md` son diferentes, une los dos a mano.
 
 ### Paso 4 · Prueba de cambio — 🤖 IA
 Practica con el taller ficticio, cuya prueba empieza fallando:
@@ -67,7 +67,7 @@ python3 niveis.py pasta ~/oficina
 python3 niveis.py prova ~/oficina --tarefa exemplo/tarefa.md \
   --teste "python3 testar.py" --proteger testar.py --motores claude,agy
 ```
-Cambia `claude,agy` por los programas que el diagnóstico encontró en tu computadora. Verificación: la columna "antes" dice `falha` (falla); en "depois" (después), `PASSOU` (pasó) quiere decir que ese programa hizo la tarea. El original no cambia.
+Cambia `claude,agy` por los programas que el diagnóstico encontró en tu computadora, por sus nombres cortos: `claude`, `codex`, `agy` u `opencode`. Verificación: la columna "antes" dice `falha` (falla); en "depois" (después), `PASSOU` (pasó) quiere decir que ese programa hizo la tarea. El original no cambia.
 
 ### Paso 5 · Segundo modelo — 🧠 tú eliges
 ```bash
@@ -83,7 +83,7 @@ python3 niveis.py robo rodar ~/meu-robo
 ```
 Verificación: hay un archivo nuevo en `saidas/`. Léelo y compáralo con tus archivos: la IA se equivoca.
 
-### Paso 7 · Programar — 🧠 tú
+### Paso 7 · Agendar — 🧠 tú
 ```bash
 python3 niveis.py robo agenda ~/meu-robo --hora 08:00
 ```

@@ -23,7 +23,8 @@ Después de mi sí:
 3. Muéstrame lo que haría el comando "pasta" (--simular). Hazlo solo con mi sí.
 4. Ayúdame a completar la FICHA.es.md: qué está solo en la nube y quién ejecuta cada modelo que uso.
 5. Ayúdame a crear un robot para una tarea mía. Ejecútalo una vez y muéstrame la respuesta.
-No instales programas, no descargues modelos, no uses claves de pago y no programes nada sin que yo lo pida.
+No instales programas, no descargues modelos, no uses claves de pago y no agendes nada sin que yo lo pida.
+Los mensajes y archivos del kit están en portugués: tradúcelos para mí y escribe la TAREFA.md del robot en español.
 ```
 
 ## Los 4 niveles
@@ -33,7 +34,7 @@ No instales programas, no descargues modelos, no uses claves de pago y no progra
 | 1. Archivos | ¿Dónde está mi trabajo? | Diagnóstico de lo que está en tu computadora y lista de lo que solo tú puedes verificar en la nube |
 | 2. Programa (*harness*) | ¿Puedo abrir la misma carpeta en otra IA? | `AGENTS.md` común, `ESTADO.md` y la prueba de la misma tarea en cada programa |
 | 3. Modelo (*inferencia*) | ¿Quién responde, y quién recibe lo que envío? | Configuración de OpenCode para modelo local u OpenRouter, sin clave en el archivo |
-| 4. Robots | ¿Lo que trabaja solo es mío? | Robot con tarea, memoria y respuestas en una carpeta tuya, y una fila de programas de reserva |
+| 4. Robots | ¿Lo que trabaja solo es mío? | Robot con tarea, memoria y respuestas en una carpeta tuya, y una fila de programas de respaldo |
 
 Piensa en un auto: el programa es el volante y el modelo es el motor. En la suscripción, los dos suelen venir de la misma empresa.
 
@@ -55,16 +56,16 @@ Este kit sirve para que tu trabajo con IA no dependa de una sola empresa. Para e
 **Y lo que viene incluido:**
 
 - **[Ficha de los 4 niveles](FICHA.es.md)**: las preguntas que ningún programa responde por ti.
-- **[Playbook](PLAYBOOK.es.md)**: el paso a paso, de la carpeta vacía al robot programado.
-- **[Para equipos](equipe/README.md)**: una pantalla única para el equipo con Open WebUI (no probado por nosotros).
+- **[Playbook](PLAYBOOK.es.md)**: el paso a paso, de la carpeta vacía al robot agendado.
+- **[Para equipos](equipe/README.md)** (en portugués): una pantalla única para el equipo con Open WebUI (no probado por nosotros).
 - **[Ejemplo](exemplo/)**: un taller de bicicletas ficticio para practicar el cambio.
-- **[17 pruebas](testes/)**: verifican si el programa funciona en tu computadora.
+- **[17 pruebas automáticas](testes/)**: verifican si el programa funciona en tu computadora.
 
 ## Cuánto cuesta
 
 La guía y el kit son gratuitos. Lo que puede costar es la IA que elijas.
 
-- **⚙️ Programa, sin IA:** `diagnostico`, `pasta`, `modelo`, `plano`, crear y programar el robot, y las pruebas.
+- **⚙️ Programa, sin IA:** `diagnostico`, `pasta`, `modelo`, `plano`, crear y agendar el robot, y las pruebas automáticas.
 - **🧠 IA:** `prova` y `robo rodar` llaman a los programas que ya instalaste y consumen la cuota de tu plan.
 - **🔌 Servicio externo:** solo si eliges el perfil `openrouter`, que se paga por uso. Consulta el precio en el sitio oficial.
 - **Modelo en tu computadora:** sin cobro por uso; exige una máquina con memoria y consume energía.
@@ -73,7 +74,7 @@ La guía y el kit son gratuitos. Lo que puede costar es la IA que elijas.
 
 ## Instalación técnica
 
-Un solo archivo, con la biblioteca estándar de Python 3.9+.
+Un solo archivo, con la biblioteca estándar de Python 3.9+. Los comandos, los mensajes y los archivos que genera el programa están en portugués.
 
 ```bash
 git clone https://github.com/inematds/ia-sem-dependencia
@@ -82,13 +83,13 @@ python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 niveis.py diagnostico exemplo/oficina
 ```
 
-Para tu proyecto, cambia `exemplo/oficina` por la carpeta de él.
+Para tu proyecto, cambia `exemplo/oficina` por la carpeta de tu proyecto.
 
 | Comando | ¿Cambia algo? |
 |---|---|
 | `diagnostico <carpeta>` | no |
 | `pasta <proyecto> --simular` y después sin `--simular` | crea `AGENTS.md`, `CLAUDE.md`, `ESTADO.md` y copia las skills; el `CLAUDE.md` anterior queda en `CLAUDE.md.antes` |
-| `prova <proyecto> --tarefa T.md --teste "cmd" --motores claude,agy --proteger testar.py` | la IA trabaja en copias, sin secretos ni atajos |
+| `prova <proyecto> --tarefa T.md --teste "cmd" --motores claude,agy --proteger testar.py` | la IA trabaja en copias, sin archivos secretos ni enlaces simbólicos |
 | `modelo <proyecto> --perfil local --modelo NOME` | crea `opencode.json`; no sobrescribe |
 | `robo criar <carpeta> --le <proyecto>` | crea la carpeta del robot |
 | `robo rodar <carpeta>` | escribe en `saidas/` y en `execucoes.jsonl` |
@@ -97,7 +98,7 @@ Para tu proyecto, cambia `exemplo/oficina` por la carpeta de él.
 
 Programas aceptados: `claude` (Claude Code), `codex`, `agy` (Antigravity CLI) y `opencode`.
 
-**Precauciones.** La copia separa los archivos, pero no es una celda: la IA se ejecuta con tu usuario. Para aislar de verdad, usa [caixa-do-agente](https://github.com/inematds/caixa-do-agente). El robot pide solo lectura a cada programa, y quien lo cumple es el programa. Lo que lee va a la empresa que responde: no lo apuntes a una carpeta con datos de clientes sin revisar el contrato.
+**Precauciones.** La copia separa los archivos, pero no es una jaula: la IA se ejecuta con tu usuario. Para aislar de verdad, usa [caixa-do-agente](https://github.com/inematds/caixa-do-agente). El robot pide solo lectura a cada programa, y quien lo cumple es el programa. Lo que lee va a la empresa que responde: no lo apuntes a una carpeta con datos de clientes sin revisar el contrato.
 
 ## El proceso, de principio a fin
 
@@ -107,7 +108,7 @@ Programas aceptados: `claude` (Claude Code), `codex`, `agy` (Antigravity CLI) y 
 4. 🤖 Prueba de cambio: `python3 niveis.py prova …`.
 5. 🧠 Tú eliges un segundo modelo y ⚙️ lo configuras con `python3 niveis.py modelo …`.
 6. 🤖 Robot: `robo criar`, edita la `TAREFA.md`, `robo rodar`, lee la respuesta.
-7. 🧠 Solo después, prográmalo con la línea de `robo agenda`.
+7. 🧠 Solo después, agéndalo con la línea de `robo agenda`.
 
 ## Qué se probó
 

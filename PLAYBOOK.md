@@ -67,7 +67,7 @@ python3 niveis.py pasta ~/oficina
 python3 niveis.py prova ~/oficina --tarefa exemplo/tarefa.md \
   --teste "python3 testar.py" --proteger testar.py --motores claude,agy
 ```
-Troque `claude,agy` pelos programas que o diagnóstico listou no seu computador. Conferência: a coluna "antes" diz `falha`; em "depois", `PASSOU` quer dizer que aquele programa fez a tarefa. O original não muda.
+Troque `claude,agy` pelos programas que o diagnóstico listou no seu computador, pelos nomes curtos: `claude`, `codex`, `agy` ou `opencode`. Conferência: a coluna "antes" diz `falha`; em "depois", `PASSOU` quer dizer que aquele programa fez a tarefa. O original não muda.
 
 ### Passo 5 · Segundo modelo — 🧠 você escolhe
 ```bash
