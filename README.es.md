@@ -79,8 +79,10 @@ Un solo archivo, con la biblioteca estándar de Python 3.9+.
 git clone https://github.com/inematds/ia-sem-dependencia
 cd ia-sem-dependencia
 python3 -m unittest discover -s testes -p 'teste_*.py'
-python3 niveis.py diagnostico ~/projetos/meu-projeto
+python3 niveis.py diagnostico exemplo/oficina
 ```
+
+Para tu proyecto, cambia `exemplo/oficina` por la carpeta de él.
 
 | Comando | ¿Cambia algo? |
 |---|---|

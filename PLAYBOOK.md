@@ -50,7 +50,7 @@ Conferência: a última linha diz `OK`.
 python3 niveis.py diagnostico ~/projetos/meu-projeto
 python3 niveis.py plano ~/projetos/meu-projeto
 ```
-Conferência: aparecem os 4 níveis, e o arquivo `MEU-PLANO.md` existe. Preencha também a `FICHA.md`.
+Conferência: aparecem os 4 níveis, e o arquivo `MEU-PLANO.md` existe. O arquivo nasce na pasta em que você está, a do kit. Preencha também a `FICHA.md`.
 
 ### Passo 3 · Pasta pronta — ⚙️ programa, com o seu sim
 ```bash
@@ -67,13 +67,13 @@ python3 niveis.py pasta ~/oficina
 python3 niveis.py prova ~/oficina --tarefa exemplo/tarefa.md \
   --teste "python3 testar.py" --proteger testar.py --motores claude,agy
 ```
-Conferência: a coluna "antes" diz `falha`; em "depois", `PASSOU` quer dizer que aquele programa fez a tarefa. O original não muda.
+Troque `claude,agy` pelos programas que o diagnóstico listou no seu computador. Conferência: a coluna "antes" diz `falha`; em "depois", `PASSOU` quer dizer que aquele programa fez a tarefa. O original não muda.
 
 ### Passo 5 · Segundo modelo — 🧠 você escolhe
 ```bash
 python3 niveis.py modelo ~/projetos/meu-projeto --perfil local --modelo NOME_NO_OLLAMA
 ```
-Conferência: abra o OpenCode na pasta e faça uma pergunta simples. Para voltar atrás, apague o `opencode.json`.
+O Ollama é um programa gratuito que roda modelos no seu computador; instale antes e use o nome de um modelo que você já baixou. Conferência: abra o OpenCode na pasta e faça uma pergunta simples. Para voltar atrás, apague o `opencode.json`.
 
 ### Passo 6 · Robô — 🤖 IA
 ```bash

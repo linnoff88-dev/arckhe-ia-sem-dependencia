@@ -50,7 +50,7 @@ Check: the last line says `OK`.
 python3 niveis.py diagnostico ~/projetos/meu-projeto
 python3 niveis.py plano ~/projetos/meu-projeto
 ```
-Check: the 4 levels show up, and the file `MEU-PLANO.md` exists. Fill in `FICHA.en.md` as well.
+Check: the 4 levels show up, and the file `MEU-PLANO.md` exists. The file is created in the folder you're in, the kit's folder. Fill in `FICHA.en.md` as well.
 
 ### Step 3 · Folder ready — ⚙️ program, with your go-ahead
 ```bash
@@ -67,13 +67,13 @@ python3 niveis.py pasta ~/oficina
 python3 niveis.py prova ~/oficina --tarefa exemplo/tarefa.md \
   --teste "python3 testar.py" --proteger testar.py --motores claude,agy
 ```
-Check: the "antes" (before) column says `falha` (fails); under "depois" (after), `PASSOU` (passed) means that program completed the task. The original doesn't change.
+Replace `claude,agy` with the programs the diagnosis found on your computer. Check: the "antes" (before) column says `falha` (fails); under "depois" (after), `PASSOU` (passed) means that program completed the task. The original doesn't change.
 
 ### Step 5 · Second model — 🧠 you choose
 ```bash
 python3 niveis.py modelo ~/projetos/meu-projeto --perfil local --modelo NOME_NO_OLLAMA
 ```
-Check: open OpenCode in the folder and ask a simple question. To undo this, delete `opencode.json`.
+Ollama is a free program that runs models on your computer; install it first and use the name of a model you've already downloaded. Check: open OpenCode in the folder and ask a simple question. To undo this, delete `opencode.json`.
 
 ### Step 6 · Robot — 🤖 AI
 ```bash
