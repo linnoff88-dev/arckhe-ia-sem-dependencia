@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Sin Dependencia — cuatro niveles para que tu trabajo no se detenga por una sola empresa</title>
+<meta name="description" content="Si la empresa de tu IA cierra tu cuenta mañana, ¿qué sigue en pie? Arma los 4 niveles: archivos, programa, modelo y robots. Kit gratuito.">
+<meta property="og:title" content="Si tu IA cierra la puerta mañana, ¿qué sigue funcionando?">
+<meta property="og:description" content="Cuatro niveles para trabajar con IA sin depender de una sola empresa. Gratis en inema.club">
+<meta property="og:image" content="https://inematds.github.io/ia-sem-dependencia/guia/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/ia-sem-dependencia/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/ia-sem-dependencia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/ia-sem-dependencia/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+.c1,.c2,.c3{display:grid;gap:10px;padding:18px}.c1 p,.c2 p,.c3 p{margin:0;padding:11px 14px;border:1px solid var(--line);border-radius:10px}
+.c1 p{display:flex;justify-content:space-between;align-items:center;gap:10px}.c1 i{font-style:normal;font-weight:700}.c1 .nv{color:#f87171}.c1 .ok{color:#4ade80}
+.c1 .fim,.c2 .arq{border-color:var(--amb)}.c2 small{display:block;color:var(--mut)}.c2 p:not(.arq){margin-left:28px}
+.c3 .nao{border-style:dashed}.c3 .sim{border-color:#4ade80;margin-left:24px}
+body.light .c1 .nv{color:#b91c1c}body.light .c1 .ok{color:#15803d}
+.jeitos-l>*,.jeito-l>*{min-width:0}@media(max-width:430px){.c1,.c2,.c3{padding:12px 4px}.c1 p,.c2 p,.c3 p{padding:9px 10px;font-size:.9rem}}
+.questao .q-img{max-width:620px;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🪜 IA Sin Dependencia</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones"><a href="#jeitos">4 niveles</a><a href="#importantes">Preguntas clave</a><a href="#kit">Qué incluye</a><a href="#custos">Cuánto cuesta</a><a href="#comecar">En la práctica</a></nav>
+  <span class="lang" aria-label="Idioma"><a href="../">PT</a><a href="../en/">EN</a><a class="on" aria-current="true" href="./">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">IA Sin Dependencia</span> <span class="esp">Cuatro niveles: archivos, programa, modelo y robots</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Tu IA puede parar.</span> <span class="l">Tu trabajo, no.</span> <span class="l">Arma los 4 niveles.</span></span>
+</h1>
+<p class="lead">Hoy la misma empresa suele guardar tus conversaciones, darte la pantalla, ejecutar el modelo y encargarse de las tareas automáticas. Si la cuenta se cierra, todo se detiene a la vez. Este kit te muestra qué depende de una sola empresa y te ayuda a separarlo, un nivel a la vez.</p>
+</div>
+<figure class="f2"><img alt="Banner IA Sin Dependencia: tu trabajo con IA, sin depender de una sola empresa" height="788" src="../assets/banner-es.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar la instrucción y empezar</a>
+<a class="btn ghost" href="#jeitos">Ver los 4 niveles</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Tu IA lo instala contigo, sin programar.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El diagnóstico solo lee: no cambia nada tuyo.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>El robot es tuyo: la tarea, la memoria y las respuestas quedan en una carpeta de tu computadora.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Dos laptops lado a lado, una con luz blanca y otra con luz amarilla" height="617" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Para qué sirve este kit</p>
+<p class="frase"><strong>Si una empresa de IA cierra tu cuenta o cambia las reglas, cambias solo esa parte y el resto de tu trabajo sigue.</strong> Este kit gratuito te ayuda con tres cosas:</p>
+<ul class="tres-j">
+<li>ver qué falta en cada uno de los 4 niveles, con un diagnóstico y una ficha;</li>
+<li>preparar la carpeta de tu proyecto para abrirla en más de un programa de IA;</li>
+<li>crear un robot tuyo, que prueba con otra IA cuando la primera falla.</li>
+</ul>
+<p class="mut">Sirve para quienes usan una IA que trabaja en los archivos de la computadora, como Claude Code, Codex, Antigravity u OpenCode. Si solo usas el sitio web, puedes empezar por la ficha.</p>
+<h2 style="margin-top:44px">Por qué ahora</h2>
+<p class="sub">El 16 de diciembre de 2026, una persona del equipo de Claude Code escribió que "algunas cuentas legítimas" cayeron en los bloqueos contra el abuso. La empresa no dijo cuántas. En 2024, según el blog de NVIDIA, su presidente, Jensen Huang, ya decía que cada país necesita ser dueño de la producción de su propia inteligencia. Él hablaba de países. La pregunta también vale para tu trabajo.</p>
+<p class="analogia"><b>Como en el día a día:</b> es tener casa, auto, teléfono y banco en el mismo contrato. Funciona bien hasta el día en que se cancela el contrato.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quién</p>
+<h2>Es para ti si…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Caja de archivos con papeles junto a una laptop cerrada" class="quem-img" height="507" loading="lazy" src="../assets/arquivos.jpg" width="760"/>
+<h3>No sabes dónde está tu trabajo</h3>
+<p>Una parte está en la computadora, otra solo existe dentro de una cuenta. Solo descubres cuál es cuál cuando la necesitas.</p>
+<p class="usa">Usa: el diagnóstico y la ficha</p></article>
+<article class="pub"><img alt="Volante de un auto moderno" class="quem-img" height="507" loading="lazy" src="../assets/programa.jpg" width="760"/>
+<h3>Trabajas todos los días en el mismo programa</h3>
+<p>Las instrucciones del proyecto se escribieron para él. En otro programa, la IA empieza sin saber nada.</p>
+<p class="usa">Usa: la carpeta lista y la prueba de cambio</p></article>
+<article class="pub"><img alt="Robot blanco trabajando en una laptop" class="quem-img" height="507" loading="lazy" src="../assets/robo.jpg" width="760"/>
+<h3>Dejaste tareas funcionando solas</h3>
+<p>El resumen de la mañana y el informe de la semana dependen de la misma cuenta. Si se detiene, ellos también se detienen sin avisar.</p>
+<p class="usa">Usa: el robot con programa de respaldo</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Los seis recursos del kit IA Sin Dependencia" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Cómo funciona</p>
+<h2>Del diagnóstico al robot, en 5 pasos</h2>
+<p class="sub">No necesitas hacer todo hoy. El paso 1 ya te muestra por dónde empezar.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Ves lo que falta en cada nivel</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Revisa la carpeta del proyecto y dice qué está bien, qué falta y qué solo tú puedes verificar.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Anotas en la ficha lo que está solo en la nube.</p></div>
+<p class="porque"><span>Por qué</span> Ningún programa ve desde afuera lo que quedó dentro de tu cuenta.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>La carpeta ahora sirve para más de una IA</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Primero muestra lo que va a hacer. Si dices que sí, pone las instrucciones en un archivo que varios programas leen y guarda el anterior.</p></div>
+<p class="porque"><span>Por qué</span> Cada programa busca las instrucciones en un archivo con un nombre distinto.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Dos programas hacen la misma tarea</h3></header>
+<div class="quem"><span class="tag">La IA</span><p>Cada una trabaja en una copia de la carpeta.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Ejecuta tu prueba en cada copia y muestra cuál pasó.</p></div>
+<p class="porque"><span>Por qué</span> Confía en el programa de respaldo solo después de verlo trabajar.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Eliges un segundo modelo</h3></header>
+<div class="quem"><span class="tag">Tú</span><p>Decides si funciona en tu computadora o en un servicio que se paga por uso.</p></div>
+<div class="quem"><span class="tag prog">El programa</span><p>Escribe la configuración, sin guardar tu clave en ella.</p></div>
+<p class="porque"><span>Por qué</span> Así cambias quién responde sin cambiar la pantalla en la que trabajas.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>El robot pasa a ser tuyo</h3></header>
+<div class="quem"><span class="tag prog">El programa</span><p>Llama a la primera IA. Si se quedó sin cuota o está fuera de servicio, llama a la siguiente y guarda la respuesta en tu disco.</p></div>
+<div class="quem"><span class="tag">Tú</span><p>Lees la primera respuesta y solo después programas la tarea.</p></div>
+<p class="porque"><span>Por qué</span> La tarea y la memoria quedan contigo, y no dentro de la cuenta.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">Los 4 niveles</p>
+<h2>¿Qué es tuyo en cada nivel?</h2>
+<p class="sub">Piensa en un auto. Los papeles son tus archivos, el volante es el programa, el motor es el modelo y el piloto automático son los robots.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Dónde queda la conversación</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c1"><p data-at="1"><b>Sitio web</b><i class="nv">en la nube</i></p><p data-at="2"><b>Modo nube de la app</b><i class="nv">en la nube</i></p><p data-at="3"><b>Modo local de la app</b><i class="ok">contigo</i></p><p class="fim" data-at="4">Lo que está en la nube va a la ficha</p></div></div>
+<div class="jl-txt">
+<p class="num">Nivel 1</p>
+<h3>Archivos: ¿dónde está tu trabajo?</h3>
+<p class="bom">Trabaja en una carpeta de tu computadora y ten claro qué quedó en la nube.</p>
+<p>En Claude Code y en Codex, eliges entre trabajar en tu computadora o en la nube. En cambio, en Cowork de Claude, desde el 6 de octubre de 2026, las tareas nuevas de los planes Pro, Max y Ultra corren en la nube; tus carpetas siguen en la computadora. En los Projects nuevos, en prueba, las conversaciones también corren en la nube. Desde el celular puedes seguir lo que corre en tu computadora, pero esta tiene que quedar encendida.</p>
+<p class="analogia"><b>Como en el día a día:</b> el documento que está en tu cajón lo tomas a cualquier hora. En la caja fuerte de otros, solo en su horario.</p>
+<ul class="chips"><li>el kit muestra lo que está aquí</li><li>anotas lo que está allá</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Un archivo, varios programas</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c2"><p class="arq" data-at="1"><b>AGENTS.md</b><small>las indicaciones, una sola vez</small></p><p data-at="2">Claude Code</p><p data-at="3">Codex</p><p data-at="4">Antigravity y OpenCode</p></div></div>
+<div class="jl-txt">
+<p class="num">Nivel 2</p>
+<h3>Programa: ¿la misma carpeta abre en otro?</h3>
+<p class="bom">Ten un segundo programa instalado y ya probado.</p>
+<p>El programa es la pantalla donde escribes tus instrucciones (los técnicos lo llaman harness). Si trabajas por tu cuenta, una opción es OpenCode: es de código abierto y cambia de modelo sin cambiar de pantalla. Para equipos, Open WebUI es un servidor al que el equipo entra desde el navegador, con grupos, permisos e instrucciones compartidas. Su licencia limita el cambio de marca.</p>
+<p>Ojo con la suscripción: OpenCode acepta entrar con el plan pago de ChatGPT. La de Claude solo sirve en los programas de Anthropic.</p>
+<p class="analogia"><b>Como en el día a día:</b> quien maneja bien cambia de auto y sigue el viaje. El mapa es el mismo.</p>
+<ul class="chips"><li>el kit prepara la carpeta</li><li>el kit compara los programas</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>A dónde va tu instrucción</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c3"><p data-at="1">✉️ Tu instrucción</p><p class="nao" data-at="2">Empresa que <b>creó</b> el modelo</p><p class="sim" data-at="3">Empresa que <b>corre</b> el modelo</p><p data-at="4">🔎 ¿Guarda? ¿Entrena? ¿Qué país?</p></div></div>
+<div class="jl-txt">
+<p class="num">Nivel 3</p>
+<h3>Modelo: ¿quién responde y quién recibe?</h3>
+<p class="bom">Ten un segundo modelo y averigua quién lo corre.</p>
+<p>En la suscripción, el volante y el motor vienen de la misma empresa: si te cierran la cuenta, pierdes los dos. Existen modelos de pesos abiertos, que otras empresas pueden correr. Usar un modelo creado en China no significa que tu instrucción vaya para allá: va a quien lo corre. Hay empresas de Estados Unidos que corren DeepSeek y Qwen. Mira la sede, qué guarda cada una y si entrena con tus datos. La sede es el país de la empresa, no una garantía de dónde está el servidor.</p>
+<p>También puedes correr un modelo en tu computadora, si tiene memoria suficiente.</p>
+<p class="analogia"><b>Como en el día a día:</b> la receta es de un chef, pero quien anota tu pedido es la cocina que prepara el plato.</p>
+<ul class="chips"><li>el kit escribe la configuración</li><li>eliges quién lo corre</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>El robot de las 8 (ilustración)</span><button data-btn="" type="button">Pausar</button></div>
+<div class="c1"><p data-at="1"><b>08:00</b> despierta</p><p data-at="2"><b>1.ª IA</b><i class="nv">sin cuota</i></p><p data-at="3"><b>2.ª IA</b><i class="ok">respondió</i></p><p class="fim" data-at="4">Resumen guardado en tu carpeta</p></div></div>
+<div class="jl-txt">
+<p class="num">Nivel 4</p>
+<h3>Robots: ¿lo que trabaja solo es tuyo?</h3>
+<p class="bom">Empieza por una tarea simple, que solo lea y resuma.</p>
+<p>Claude Duet, los dots de ChatGPT, Grok Bot y Gemini agent trabajan mientras duermes, en la nube de cada empresa. Son útiles, pero se detienen si se cierra la cuenta. El robot de este kit es una carpeta: la tarea, la memoria, el orden de las IA y las respuestas.</p>
+<p>¿Quieres algo más grande? OpenBot, Hermes Agent y OpenClaw también corren en tu computadora. OpenBot muestra su código, pero la licencia no permite uso comercial. Los tres ya tuvieron alertas de seguridad: mantenlos actualizados.</p>
+<p class="analogia"><b>Como en el día a día:</b> la receta del pastel está en tu cuaderno. Si un horno se descompone, usas el del vecino.</p>
+<ul class="chips"><li>el kit crea el robot</li><li>lo programas si quieres</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>1 · Archivos</th><th>2 · Programa</th><th>3 · Modelo</th><th>4 · Robots</th></tr></thead>
+<tbody>
+<tr><th>La pregunta</th><td>¿dónde está?</td><td>¿abre en otro?</td><td>¿quién recibe?</td><td>¿de quién es la tarea?</td></tr>
+<tr><th>Si dependes de una sola empresa</th><td>pierdes el historial</td><td>aprendes todo de nuevo</td><td>nadie responde</td><td>las tareas se detienen juntas</td></tr>
+<tr><th>Qué hacer hoy</th><td>llenar la ficha</td><td>preparar la carpeta</td><td>anotar quién lo corre</td><td>listar lo que corre solo</td></tr>
+<tr><th>Comando del kit</th><td>"diagnostico"</td><td>"pasta" y "prova"</td><td>"modelo"</td><td>"robo"</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Cuestiones importantes</p>
+<h2>Dos dudas antes de empezar</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>¿Tengo que dejar la IA que uso hoy?</h3>
+<p class="sub">No. Sigue con la que prefieres. El cambio es que deje de ser la única.</p>
+<figure class="q-img"><img alt="Dos motores lado a lado, uno plateado y uno amarillo" height="507" loading="lazy" src="../assets/modelo.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que sigue igual</h3>
+<ul class="lista sim">
+<li><div><strong>Tu suscripción</strong><span>el kit usa los programas que ya tienes.</span></div></li>
+<li><div><strong>Tus archivos</strong><span>la carpeta se queda donde está.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que pasas a tener</h3>
+<ul class="lista sim">
+<li><div><strong>Un segundo programa probado</strong><span>antes del mal día, y no durante.</span></div></li>
+<li><div><strong>Un lugar común para las instrucciones</strong><span>las escribes una sola vez.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> nadie cambia de auto por haber comprado una llanta de repuesto.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>¿A quién le llegan mis datos?</h3>
+<p class="sub">A cada empresa que responda. Con dos IA, son dos empresas leyendo lo que envíes.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Lo que hace el kit</h3>
+<ul class="lista sim">
+<li><div><strong>Saca de la copia los archivos de contraseñas más comunes</strong><span>en la prueba de cambio, no van incluidos. El filtro conoce los nombres comunes, no todos.</span></div></li>
+<li><div><strong>No guarda tu clave</strong><span>el archivo de configuración solo dice dónde está.</span></div></li>
+<li><div><strong>Le pide al robot solo lectura</strong><span>quien cumple ese bloqueo es el programa de IA.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que te toca a ti</h3>
+<ul class="lista">
+<li><div><strong>Elegir la carpeta que lee el robot</strong><span>no lo apuntes a datos de clientes sin revisar el contrato.</span></div></li>
+<li><div><strong>Revisar las reglas de cada empresa</strong><span>cambian. La ficha tiene los enlaces.</span></div></li>
+<li><div><strong>Saber que una copia no es una celda</strong><span>la IA funciona con tu usuario en la computadora.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como en el día a día:</b> contratar a un segundo contador ayuda, pero ahora son dos los que ven tus cuentas.</p>
+</div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+<p class="kicker">Cuánto cuesta</p>
+<h2>Qué es gratis y qué gasta IA</h2>
+<p class="sub">La guía y el kit son gratis. Usas la suscripción de IA que ya tienes. Solo hay cobro por uso si eliges un modelo en un servicio de pago, y eso es opcional.</p>
+<div class="tres-c">
+<div class="bloco"><h3>🧠 IA por suscripción</h3><p class="mut">La prueba de cambio y el robot gastan la cuota, es decir, el límite de uso del plan de cada IA que se llama.</p></div>
+<div class="bloco"><h3>⚙️ Programa en tu computadora</h3><p class="mut">Diagnóstico, preparación de la carpeta, configuración, plan y pruebas. No gastan cuota.</p></div>
+<div class="bloco"><h3>🔌 API de servicio</h3><p class="mut">Solo si configuras OpenRouter, que cobra por uso. Revisa el precio en el sitio oficial.</p></div>
+</div>
+<table class="tabela">
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td>Diagnóstico, carpeta y plan</td><td>⚙️ Programa</td><td>nada</td><td>no usa modelo</td></tr>
+<tr><td>Prueba de cambio</td><td>🧠 Las IA que indiques</td><td>cuota de cada plan</td><td>opción <code>--motores</code>; el modelo es el predeterminado de cada programa</td></tr>
+<tr><td>Segundo modelo en OpenCode</td><td>🔌 OpenRouter o tu computadora</td><td>cobro por uso o energía</td><td>campo <code>model</code> de <code>opencode.json</code></td></tr>
+<tr><td>Robot</td><td>🧠 La primera IA que responda</td><td>cuota del plan de esa IA</td><td>campo <code>motores</code> de <code>robo.json</code></td></tr>
+</table>
+<p class="sub">El <code>opencode.json</code> está en la carpeta de tu proyecto. El <code>robo.json</code> está en la carpeta del robot.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>Lo que necesitas tener y lo que el kit no promete</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Necesitas</h3>
+<ul class="lista sim">
+<li><div><strong>Un programa de IA en la computadora</strong><span>Claude Code, Codex, Antigravity CLI u OpenCode. Para comparar, dos.</span></div></li>
+<li><div><strong>Python 3.9 o más reciente</strong><span>es lo que hace funcionar el kit. Tu IA lo revisa contigo. Probado en Linux; en Mac y Windows todavía no.</span></div></li>
+<li><div><strong>Una carpeta con un proyecto tuyo</strong><span>o el taller ficticio que viene en el kit, para practicar.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>El kit no promete</h3>
+<ul class="lista">
+<li><div><strong>Evitar o deshacer un bloqueo</strong><span>si te pasó, apela desde tu propia cuenta y no crees otra, como indica la <a href="https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals" target="_blank" rel="noopener">página oficial</a>.</span></div></li>
+<li><div><strong>Que la segunda IA acierte igual</strong><span>para eso existe la prueba. Revisa siempre el resultado.</span></div></li>
+<li><div><strong>Guardar tus conversaciones</strong><span>de eso se encarga el kit vecino, el <a href="https://inematds.github.io/plano-b-da-ia/guia/" target="_blank" rel="noopener">Plano B da IA</a>.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">Qué incluye el kit</p>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit sirve para que tu trabajo con IA no dependa de una sola empresa. Para eso, recibes todo lo que está en la lista de abajo. Es gratis, viene en una sola carpeta, y tu IA usa cada pieza cuando se lo pides.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Un programa que hace 6 cosas</h3>
+<ul class="lista sim">
+<li><div><strong>Diagnóstico</strong><span>muestra qué está bien, qué falta y qué necesitas revisar en cada nivel.</span></div></li>
+<li><div><strong>Carpeta lista</strong><span>deja las instrucciones y las skills (las recetas que le enseñaste a la IA) en un lugar que varios programas leen.</span></div></li>
+<li><div><strong>Prueba de cambio</strong><span>le da la misma tarea a cada programa, en copias, y ejecuta tu prueba.</span></div></li>
+<li><div><strong>Cambio de modelo</strong><span>escribe la configuración de OpenCode para un modelo local o de pago por uso.</span></div></li>
+<li><div><strong>Robot</strong><span>lee una carpeta, escribe la respuesta en tu disco y prueba con otra IA si la primera falla.</span></div></li>
+<li><div><strong>Plan</strong><span>escribe un archivo con lo que falta hacer en tu caso.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Y lo que viene incluido</h3>
+<ul class="lista sim">
+<li><div><strong>Ficha de los 4 niveles</strong><span>las preguntas que ningún programa responde por ti, con los enlaces oficiales.</span></div></li>
+<li><div><strong>Playbook</strong><span>el paso a paso, de la carpeta vacía al robot programado.</span></div></li>
+<li><div><strong>Carpeta para equipo</strong><span>la configuración de Open WebUI. Todavía no la hemos probado.</span></div></li>
+<li><div><strong>Taller de bicicletas</strong><span>un proyecto ficticio para practicar el cambio sin riesgo.</span></div></li>
+<li><div><strong>17 pruebas</strong><span>comprueban si el programa funciona en tu computadora, sin gastar IA.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">En la práctica</p>
+<h2>Pega esta instrucción en la IA que trabaja en tu computadora</h2>
+<ol class="tres">
+<li><p>Abre Claude Code, Codex u otro programa de la lista en la carpeta de un proyecto tuyo y pega la instrucción.</p></li>
+<li><p>Lee el diagnóstico y elige un nivel para empezar.</p></li>
+<li><p>Llena la ficha con lo que está solo en la nube.</p></li>
+<li><p>Crea un robot para una tarea pequeña y lee la primera respuesta.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>El texto es para la IA. Solo tienes que copiarlo.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
+</div>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/ia-sem-dependencia (README y niveis.py). Explícame los 4 niveles en lenguaje sencillo. No cambies nada todavía. Cuando yo te diga que sí: 1) descarga el kit y ejecuta las pruebas; 2) ejecuta el diagnóstico en la carpeta de mi proyecto y dime qué falta en cada nivel; 3) muéstrame qué haría el comando "pasta", con --simular, y hazlo solo cuando yo te diga que sí; 4) ayúdame a llenar la FICHA.es.md: qué está solo en la nube y quién ejecuta cada modelo que uso; 5) ayúdame a crear un robot para una tarea mía, ejecútalo una vez y muéstrame la respuesta. No instales programas, no descargues modelos, no uses claves de pago y no programes nada sin que yo te lo pida.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>¿Solo quieres entender, sin instalar?</h3><p class="mut">Llena la <a href="https://github.com/inematds/ia-sem-dependencia/blob/main/FICHA.es.md" target="_blank" rel="noopener">ficha de los 4 niveles</a>. Ahí ya se ve de quién dependes.</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">No hay instalador: tu IA lo descarga y lo ejecuta. El repositorio, la carpeta pública del kit, es <a href="https://github.com/inematds/ia-sem-dependencia" target="_blank" rel="noopener">github.com/inematds/ia-sem-dependencia</a>.</p></div>
+<div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos están en el <a href="https://github.com/inematds/ia-sem-dependencia/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armarlo desde cero, sigue el <a href="https://github.com/inematds/ia-sem-dependencia/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>Mira el proyecto en video</h2>
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Qué se probó</p>
+<h2>Lo que ya revisamos y lo que todavía no</h2>
+<div class="numeros">
+<div class="numero"><b>17 de 17</b><span>pruebas automáticas aprobadas en Linux, el 24 de diciembre de 2026. Usan programas de IA simulados.</span></div>
+<div class="numero"><b>Todavía no</b><span>el cambio entre IA de verdad, Mac, Windows, Open WebUI y OpenCode con un modelo respondiendo.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fuentes leídas el 24 de diciembre de 2026: entornos de <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">Claude Code</a> y de <a href="https://developers.openai.com/codex/environments/modes" target="_blank" rel="noopener">Codex</a>, <a href="https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile" target="_blank" rel="noopener">Cowork</a>, <a href="https://code.claude.com/docs/en/legal-and-compliance" target="_blank" rel="noopener">términos de inicio de sesión de Claude</a>, <a href="https://openrouter.ai/providers" target="_blank" rel="noopener">empresas que ejecutan modelos</a>, licencias de <a href="https://github.com/open-webui/open-webui/blob/main/LICENSE" target="_blank" rel="noopener">Open WebUI</a> y de <a href="https://github.com/openbot-hub/openbot" target="_blank" rel="noopener">OpenBot</a>, y <a href="https://blogs.nvidia.com/blog/world-governments-summit/" target="_blank" rel="noopener">blog de NVIDIA</a>.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Preguntas</p>
+<h2>Preguntas antes de empezar</h2>
+<div class="faq">
+<details><summary>¿Necesito saber programar?</summary><p>No. Pegas la instrucción, y tu IA descarga, ejecuta y explica. Tú decides y revisas.</p></details>
+<details><summary>¿Cuál es la diferencia con Plano B da IA (Plan B de la IA)?</summary><p>Plano B guarda tus conversaciones y escribe el traspaso para otra IA. Este arma los cuatro niveles para el día a día. Los dos funcionan juntos.</p></details>
+<details><summary>Solo uso la IA desde el sitio web. ¿Me sirve?</summary><p>La ficha te sirve hoy. Para lo demás, necesitas un programa de IA que trabaje con los archivos de tu computadora.</p></details>
+<details><summary>¿Un modelo abierto es más barato?</summary><p>Depende del modelo, de la empresa que lo ejecuta y de cuánto lo usas. Compáralo con lo que pagas hoy antes de cambiar.</p></details>
+<details><summary>¿Puedo usar mi suscripción de Claude en otro programa?</summary><p>Los términos de Anthropic reservan ese inicio de sesión para Claude Code y sus propias aplicaciones. Que otro programa ofrezca el botón no cambia eso.</p></details>
+<details><summary>¿El robot funciona con la computadora apagada?</summary><p>No. Se ejecuta en tu computadora, así que debe estar encendida a la hora programada.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Si mañana temprano no pudieras entrar, ¿seguirías desde donde te quedaste?</h2>
+<p>La guía y el kit IA Sin Dependencia son gratis en inema.club, directo en internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar la instrucción y empezar</a></div>
+<p class="tresv"><a href="#jeitos">Entender los 4 niveles</a> <span>·</span> <a href="https://github.com/inematds/ia-sem-dependencia/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">Construir desde cero (playbook)</a> <span>·</span> <a href="https://github.com/inematds/ia-sem-dependencia" target="_blank" rel="noopener">El kit en GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>IA Sin Dependencia · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/ia-sem-dependencia" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema oscuro", "copiado": "Copiado", "avisoCopiado": "Instrucción copiada.", "selecione": "Selecciona el texto y copia", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='ia-sem-dependencia-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
